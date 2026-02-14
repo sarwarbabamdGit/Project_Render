@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | Render.IO{% endblock %}
+
+{% block content %}
+<div class="header-section" style="margin-bottom: 3rem;">
+    <h1>Welcome back, {{ user.username }}!</h1>
+    <p style="color: var(--text-muted);">Here's what's happening in your workspace today.</p>
+</div>
+
+<div class="dashboard-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem;">
+    <div class="glass-card" style="max-width: none; margin: 0; padding: 2rem;">
+        <div style="display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.5rem;">
+            <div class="avatar-container" style="width: 80px; height: 80px; margin: 0;">
+                {% if profile.profile_picture %}
+                <img src="{{ profile.profile_picture.url }}" alt="Profile">
+                {% else %}
+                <div
+                    style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: var(--primary-gradient); font-size: 2rem; color: white;">
+                    {{ user.username|first|upper }}
+                </div>
+                {% endif %}
+            </div>
+            <div>
+                <h3>{{ user.username }}</h3>
+                <p style="color: var(--text-muted);">{{ user.email }}</p>
+                <p style="color: var(--text-muted); font-size: 0.8rem;">ID: #{{ user.id|stringformat:"05d" }}</p>
+            </div>
+        </div>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+            {% if profile.bio %}
+            {{ profile.bio }}
+            {% else %}
+            No bio added yet. Tell us about yourself!
+            {% endif %}
+        </p>
+        <a href="{% url 'profile' %}" class="nav-btn register-btn"
+            style="display: inline-block; text-align: center;">Edit Profile</a>
+    </div>
+
+    <div class="glass-card" style="max-width: none; margin: 0; padding: 2rem;">
+        <h3>Session Details</h3>
+        <div style="margin-top: 1.5rem;">
+            <div
+                style="display: flex; justify-content: space-between; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--glass-border);">
+                <span style="color: var(--text-muted);">Last Login</span>
+                <span>{{ user.last_login|date:"M d, Y H:i" }}</span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+                <span style="color: var(--text-muted);">Joined On</span>
+                <span>{{ user.date_joined|date:"M d, Y" }}</span>
+            </div>
+        </div>
+        <div
+            style="margin-top: 2rem; padding: 1rem; border-radius: 12px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2);">
+            <p style="color: var(--accent); font-size: 0.9rem;"><i class="fas fa-check-circle"></i> Account is active
+                and secure.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

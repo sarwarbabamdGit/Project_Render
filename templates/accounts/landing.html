@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Welcome to Render.IO{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>Transform Your Digital Experience with <span>Render.IO</span></h1>
+    <p>The ultimate platform for modern creators and developers. Join our community and unlock the potential of your
+        projects today.</p>
+    <div class="hero-btns">
+        <a href="{% url 'register' %}" class="nav-btn register-btn">Create Free Account</a>
+        <a href="{% url 'login' %}" class="nav-link"
+            style="padding: 0.8rem 1.5rem; border: 1px solid var(--glass-border); border-radius: 12px;">Sign In</a>
+    </div>
+</div>
+
+<div class="features-preview"
+    style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 4rem;">
+    <div class="glass-card" style="padding: 2rem; margin: 0;">
+        <i class="fas fa-bolt" style="font-size: 2rem; color: #a855f7; margin-bottom: 1rem;"></i>
+        <h3>Lightning Fast</h3>
+        <p style="color: var(--text-muted); margin-top: 1rem;">Optimized performance for a seamless user experience
+            across all devices.</p>
+    </div>
+    <div class="glass-card" style="padding: 2rem; margin: 0;">
+        <i class="fas fa-shield-alt" style="font-size: 2rem; color: #6366f1; margin-bottom: 1rem;"></i>
+        <h3>Secure Auth</h3>
+        <p style="color: var(--text-muted); margin-top: 1rem;">Advanced session management and secure registration for
+            your peace of mind.</p>
+    </div>
+    <div class="glass-card" style="padding: 2rem; margin: 0;">
+        <i class="fas fa-palette" style="font-size: 2rem; color: #10b981; margin-bottom: 1rem;"></i>
+        <h3>Modern UI</h3>
+        <p style="color: var(--text-muted); margin-top: 1rem;">Beautifully crafted interfaces with glassmorphic design
+            and subtle animations.</p>
+    </div>
+</div>
+{% endblock %}
